@@ -1,0 +1,146 @@
+:root {
+    --bg-color: #f4f7f6;
+    --primary-color: #2d3436;
+    --accent-color: #0984e3;
+    --card-bg: #ffffff;
+    --border-radius: 15px;
+}
+
+/* Sabse pehle box-sizing check karein taaki padding width se bahar na jaye */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #636e72;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+}
+
+/* --- SEARCH SECTION (Desktop Default) --- */
+.search-section {
+    display: flex;
+    background: var(--card-bg);
+    padding: 8px;
+    border-radius: 50px; /* Pill shape for desktop */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+}
+
+input {
+    flex: 1;
+    border: none;
+    padding: 15px 20px;
+    font-size: 1rem;
+    outline: none;
+    background: transparent;
+    min-width: 0; /* Flexbox overflow fix */
+}
+
+button {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 0 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    white-space: nowrap; /* Button text wrap na ho */
+}
+
+button:hover {
+    background: #0773c5;
+    transform: scale(1.03);
+}
+
+/* --- RESULT AREA --- */
+#search-result {
+    min-height: 100px;
+    width: 100%;
+}
+
+.result-card {
+    background: white;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    animation: slideUp 0.4s ease;
+    word-wrap: break-word; /* Long URLs break ho jayein */
+}
+
+.result-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+.error-text {
+    color: #d63031;
+    font-weight: 500;
+}
+
+/* --- RESPONSIVE FIX FOR IPHONE/MOBILE --- */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .search-section {
+        flex-direction: column; /* Row ki jagah Column (upar-neeche) */
+        background: transparent; /* Mobile pe alag style */
+        box-shadow: none;
+        padding: 0;
+        gap: 12px;
+        border-radius: 0;
+    }
+
+    input {
+        background: white;
+        border-radius: 12px; /* Pill ki jagah rounded square */
+        width: 100%;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        padding: 18px;
+    }
+
+    button {
+        width: 100%;
+        padding: 18px;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        box-shadow: 0 4px 10px rgba(9, 132, 227, 0.3);
+    }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
